@@ -1,0 +1,598 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'PingFang SC'}
+    span.s1 {font: 12.0px 'PingFang SC'}
+    span.s2 {font: 12.0px 'Apple Color Emoji'}
+    span.s3 {font: 12.0px Helvetica}
+    span.s4 {font: 12.0px 'Zapf Dingbats'}
+    span.s5 {font: 12.0px 'Lucida Grande'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-CN"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;<span class="s1">浪人记账</span> - <span class="s1">冲浪团分账神器</span>&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- iPhone PWA <span class="s1">与全屏适配</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="apple-mobile-web-app-title" content="<span class="s1">浪人记账</span>"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="apple-touch-icon" href="https://img.icons8.com/color/180/surfing.png"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 1rem); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pt-safe { padding-top: calc(env(safe-area-inset-top) + 0.5rem); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.no-scrollbar::-webkit-scrollbar { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col pt-safe select-none"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- <span class="s1">顶部状态栏</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header class="bg-cyan-600 text-white px-4 py-3 shadow-md sticky top-0 z-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-md mx-auto flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="text-2xl"&gt;<span class="s2">🏄‍♂️</span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-base font-bold tracking-wide"&gt;<span class="s1">冲浪团费用结算</span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="switchTab('members')" class="text-xs bg-cyan-700 active:bg-cyan-800 px-3 py-1.5 rounded-full border border-cyan-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span><span class="s2">👥</span> <span class="s1">成员管理</span> (&lt;span id="member-count"&gt;0&lt;/span&gt;)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- <span class="s1">主内容区</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="flex-1 max-w-md w-full mx-auto p-4 pb-28"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 1. <span class="s1">记账录入面板</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="tab-record" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex justify-between items-center mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="text-xs font-semibold text-slate-400 uppercase"&gt;<span class="s1">智能语音录入</span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="text-[11px] text-cyan-600 font-medium"&gt;<span class="s1">例：</span>“<span class="s1">租船费</span>1200 <span class="s1">全员</span>”&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- <span class="s1">录音主按钮</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-col items-center justify-center py-4 border-2 border-dashed border-cyan-100 rounded-xl bg-cyan-50/50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="voice-btn" onclick="toggleVoice()" class="w-16 h-16 rounded-full bg-cyan-500 text-white flex items-center justify-center shadow-lg active:scale-95 transition-all text-2xl focus:outline-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span><span class="s2">🎙️</span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="voice-hint" class="text-xs text-slate-500 mt-2 font-medium"&gt;<span class="s1">点击麦克风开始说话</span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="voice-result" class="text-xs text-cyan-900 mt-1 px-4 text-center italic hidden"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- <span class="s1">表单录入</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mt-4 space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-medium text-slate-600 mb-1"&gt;<span class="s1">支出项目</span> / <span class="s1">描述</span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="expense-desc" placeholder="<span class="s1">租车超时、租船、教练加时、聚餐等</span>" class="w-full px-3 py-2 border rounded-xl text-sm focus:outline-none focus:border-cyan-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-medium text-slate-600 mb-1"&gt;<span class="s1">支出总金额</span> (<span class="s1">元</span>)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="number" id="expense-amount" placeholder="0.00" step="0.01" class="w-full px-3 py-2 border rounded-xl text-base font-bold text-slate-800 focus:outline-none focus:border-cyan-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="block text-xs font-medium text-slate-600"&gt;<span class="s1">关联分摊成员</span> (<span class="s1">默认全选</span>)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button type="button" onclick="selectAllMembers()" class="text-xs text-cyan-600 font-medium"&gt;<span class="s1">全选</span>/<span class="s1">清空</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="split-members-container" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto no-scrollbar p-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;!-- <span class="s1">动态成员芯片标签</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="saveExpense()" class="w-full mt-2 bg-slate-900 text-white py-3 rounded-xl font-medium shadow active:bg-slate-800 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">确认记入总账</span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- <span class="s1">最近流水卡片</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="text-sm font-bold text-slate-700 mb-3 flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;<span class="s2">📋</span> <span class="s1">支出明细流水</span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="total-spent" class="text-xs text-cyan-600 font-semibold"&gt;<span class="s1">总支出</span>: ¥0.00&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="expenses-list" class="space-y-2.5 divide-y divide-slate-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- <span class="s1">动态流水</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 2. <span class="s1">汇总结算面板</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="tab-summary" class="hidden space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="text-xs text-slate-400 block font-medium"&gt;<span class="s1">待收回总支出</span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="summary-total" class="text-2xl font-black text-slate-800"&gt;¥0.00&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="copyWechatBill()" class="bg-emerald-600 active:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span><span class="s2">📲</span> <span class="s1">复制微信对账单</span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="text-xs text-slate-500 font-medium px-1"&gt;<span class="s1">点击成员展开查看名下所有分摊项目：</span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="members-settlement-list" class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- <span class="s1">动态应收卡片</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 3. <span class="s1">成员管理面板</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="tab-members" class="hidden space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="text-sm font-bold text-slate-700 mb-2"&gt;<span class="s1">添加旅行团成员</span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="text" id="new-member-name" placeholder="<span class="s1">团员姓名或浪人外号</span>" class="flex-1 px-3 py-2 border rounded-xl text-sm focus:outline-none focus:border-cyan-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="addMember()" class="bg-cyan-600 text-white px-4 py-2 rounded-xl text-sm font-medium active:bg-cyan-700"&gt;<span class="s1">添加</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="text-sm font-bold text-slate-700 mb-2"&gt;<span class="s1">当前团员列表</span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul id="members-manage-list" class="divide-y divide-slate-100 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- <span class="s1">动态成员明细</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="p-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="clearAllData()" class="w-full text-center text-xs text-rose-500 underline py-2"&gt;<span class="s1">重置所有记账与成员（用于开启新行程）</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- <span class="s1">底部固定导航栏</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 py-2.5 px-6 flex justify-around text-[11px] font-semibold text-slate-400 pb-safe z-30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="switchTab('record')" id="btn-tab-record" class="flex flex-col items-center space-y-1 text-cyan-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="text-xl"&gt;<span class="s2">✍️</span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span&gt;<span class="s1">记账</span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="switchTab('summary')" id="btn-tab-summary" class="flex flex-col items-center space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="text-xl"&gt;<span class="s2">📊</span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span&gt;<span class="s1">账目汇总</span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="switchTab('members')" id="btn-tab-members" class="flex flex-col items-center space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="text-xl"&gt;<span class="s2">👥</span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span&gt;<span class="s1">管理</span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">    </span>// </span>状态管理与本地持久化</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let members = JSON.parse(localStorage.getItem('surf_members')) || ['<span class="s1">阿浪</span>', '<span class="s1">晓峰</span>', '<span class="s1">海豹</span>', '<span class="s1">小羽</span>'];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let expenses = JSON.parse(localStorage.getItem('surf_expenses')) || [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let selectedSplitMembers = new Set(members);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let recognition = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let isRecording = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// <span class="s1">初始化运行</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderMembersChip();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderExpenses();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderSummary();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderMembersManage();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>initSpeechRecognition();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveState() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem('surf_members', JSON.stringify(members));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem('surf_expenses', JSON.stringify(expenses));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderMembersChip();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderExpenses();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderSummary();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderMembersManage();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// <span class="s1">页面</span> Tab <span class="s1">切换</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function switchTab(tabId) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>['record', 'summary', 'members'].forEach(t =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById(`tab-${t}`).classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById(`btn-tab-${t}`).classList.remove('text-cyan-600');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById(`btn-tab-${t}`).classList.add('text-slate-400');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById(`tab-${tabId}`).classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById(`btn-tab-${tabId}`).classList.add('text-cyan-600');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById(`btn-tab-${tabId}`).classList.remove('text-slate-400');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (tabId === 'summary') renderSummary();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// <span class="s1">成员分摊</span> Chips <span class="s1">渲染与勾选</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderMembersChip() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById('split-members-container');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('member-count').innerText = members.length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = '';</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>members.forEach(m =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isSelected = selectedSplitMembers.has(m);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const chip = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>chip.type = 'button';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>chip.className = `px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${</p>
+<p class="p1"><span class="Apple-converted-space">          </span>isSelected<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>? 'bg-cyan-500 text-white border-cyan-500 shadow-sm'<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>: 'bg-white text-slate-600 border-slate-200'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>chip.innerText = m;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>chip.onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (selectedSplitMembers.has(m)) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedSplitMembers.delete(m);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedSplitMembers.add(m);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>renderMembersChip();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.appendChild(chip);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function selectAllMembers() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (selectedSplitMembers.size === members.length) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>selectedSplitMembers.clear();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>selectedSplitMembers = new Set(members);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderMembersChip();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// WebKit <span class="s1">语音识别接入</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function initSpeechRecognition() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!SpeechRecognition) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('voice-hint').innerText = "<span class="s1">当前浏览器不支持语音，可直接手动输入</span>";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>recognition = new SpeechRecognition();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>recognition.continuous = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>recognition.interimResults = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>recognition.lang = 'zh-CN';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>recognition.onstart = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>isRecording = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('voice-btn').classList.add('bg-rose-500', 'animate-pulse');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('voice-hint').innerText = "<span class="s1">正在倾听中</span>... <span class="s1">说完请停顿</span>";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('voice-result').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('voice-result').innerText = "<span class="s1">正在识别</span>...";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>recognition.onresult = (event) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const text = event.results[0][0].transcript;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('voice-result').innerText = `<span class="s1">已识别：</span>“${text}”`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>parseVoiceCommand(text);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>recognition.onerror = () =&gt; { stopRecording(); };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>recognition.onend = () =&gt; { stopRecording(); };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleVoice() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!recognition) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert("<span class="s1">请在</span> iPhone Safari <span class="s1">浏览器中使用语音功能</span>");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (isRecording) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recognition.stop();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>stopRecording();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recognition.start();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function stopRecording() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>isRecording = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const btn = document.getElementById('voice-btn');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.classList.remove('bg-rose-500', 'animate-pulse');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.classList.add('bg-cyan-500');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('voice-hint').innerText = "<span class="s1">点击麦克风开始说话</span>";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">    </span>// </span>智能解析语音字符串</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function parseVoiceCommand(text) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 1. <span class="s1">提取金额</span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const amountMatch = text.match(/(\d+(\.\d+)?)/);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (amountMatch) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('expense-amount').value = parseFloat(amountMatch[0]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 2. <span class="s1">提取分摊对象</span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const matchedMembers = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>members.forEach(name =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (text.includes(name)) matchedMembers.push(name);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (text.includes('<span class="s1">全员</span>') || text.includes('<span class="s1">所有人</span>') || text.includes('<span class="s1">大家</span>') || matchedMembers.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>selectedSplitMembers = new Set(members);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>selectedSplitMembers = new Set(matchedMembers);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderMembersChip();</p>
+<p class="p2"><br></p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">      </span>// 3. </span>清洗文本，提取纯净的支出项目描述</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let desc = text.replace(/(\d+(\.\d+)?)/g, '')</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>.replace(/(<span class="s1">元</span>|<span class="s1">块钱</span>|<span class="s1">块</span>|<span class="s1">支出</span>|<span class="s1">分摊</span>|<span class="s1">平摊</span>|<span class="s1">包括</span>|<span class="s1">以及</span>|<span class="s1">还有</span>|<span class="s1">和</span>|<span class="s1">与</span>)/g, '')</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>.replace(/(<span class="s1">全员</span>|<span class="s1">所有人</span>|<span class="s1">大家</span>)/g, '');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>members.forEach(name =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>desc = desc.replaceAll(name, '');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>desc = desc.replace(/[<span class="s1">，。！？</span>\s]/g, '').trim();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (desc) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('expense-desc').value = desc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// <span class="s1">保存一条支出</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveExpense() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const descInput = document.getElementById('expense-desc');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const amountInput = document.getElementById('expense-amount');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const desc = descInput.value.trim() || '<span class="s1">冲浪杂项支出</span>';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const amount = parseFloat(amountInput.value);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const splitWith = Array.from(selectedSplitMembers);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (isNaN(amount) || amount &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert('<span class="s1">请输入有效的金额</span>');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (splitWith.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert('<span class="s1">至少需要选择一个分摊费用的成员</span>');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const newExpense = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: Date.now(),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>desc,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>amount,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>splitWith,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>perPerson: amount / splitWith.length,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>expenses.unshift(newExpense);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveState();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// <span class="s1">表单重置</span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>descInput.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>amountInput.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>selectedSplitMembers = new Set(members);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderMembersChip();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('voice-result').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function deleteExpense(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (confirm('<span class="s1">确定要删除这笔支出记录吗？</span>')) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>expenses = expenses.filter(e =&gt; e.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">    </span>// </span>渲染最近支出列表</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderExpenses() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const list = document.getElementById('expenses-list');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let total = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>list.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (expenses.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>list.innerHTML = `&lt;p class="text-xs text-slate-400 py-4 text-center"&gt;<span class="s1">暂无支出明细，开始记一笔吧</span> <span class="s2">🌊</span>&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('total-spent').innerText = `<span class="s1">总支出</span>: ¥0.00`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>expenses.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>total += item.amount;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const itemEl = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>itemEl.className = 'pt-2 flex justify-between items-start text-xs';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>itemEl.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="space-y-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center space-x-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="font-bold text-slate-800 text-sm"&gt;${item.desc}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="text-[10px] text-slate-400"&gt;${item.date}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-[11px] text-slate-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span><span class="s1">分摊</span> (${item.splitWith.length}<span class="s1">人</span>): &lt;span class="text-slate-700"&gt;${item.splitWith.join('<span class="s1">、</span>')}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-right flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="font-black text-slate-800 text-sm block"&gt;¥${item.amount.toFixed(2)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="text-[10px] text-slate-400"&gt;¥${item.perPerson.toFixed(2)}/<span class="s1">人</span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="deleteExpense(${item.id})" class="text-slate-300 hover:text-rose-500 p-1 text-sm font-bold"&gt;<span class="s4">✕</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>list.appendChild(itemEl);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('total-spent').innerText = `<span class="s1">总支出</span>: ¥${total.toFixed(2)}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">    </span>// </span>渲染账目汇总与明细穿透</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderSummary() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const summaryList = document.getElementById('members-settlement-list');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>summaryList.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let grandTotal = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const memberOwings = {};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>members.forEach(m =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>memberOwings[m] = { total: 0, items: [] };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">      </span>// </span>计算每个人的应付账目与关联明细</p>
+<p class="p1"><span class="Apple-converted-space">      </span>expenses.forEach(exp =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>grandTotal += exp.amount;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>exp.splitWith.forEach(name =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (memberOwings[name]) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>memberOwings[name].total += exp.perPerson;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>memberOwings[name].items.push({</p>
+<p class="p1"><span class="Apple-converted-space">              </span>desc: exp.desc,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>share: exp.perPerson,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>date: exp.date</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('summary-total').innerText = `¥${grandTotal.toFixed(2)}`;</p>
+<p class="p2"><br></p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">      </span>// </span>渲染每个成员的卡片及折叠明细</p>
+<p class="p1"><span class="Apple-converted-space">      </span>members.forEach(name =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const oweInfo = memberOwings[name];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const card = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200 transition-all';</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let detailsHtml = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (oweInfo.items.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>detailsHtml = `&lt;div class="text-[11px] text-slate-400 py-1"&gt;<span class="s1">此人未参与任何平摊项目</span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>detailsHtml = oweInfo.items.map(item =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li class="flex justify-between items-center text-xs text-slate-600 py-1 border-b border-dashed border-slate-100 last:border-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="truncate pr-2"&gt;${item.desc} &lt;span class="text-[10px] text-slate-400"&gt;(${item.date})&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="font-semibold text-slate-700"&gt;¥${item.share.toFixed(2)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>card.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div onclick="toggleMemberDetail('${name}')" class="flex justify-between items-center cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="w-8 h-8 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${name.substring(0, 1)}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="font-bold text-sm text-slate-800"&gt;${name}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-right flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="text-base font-black text-rose-500"&gt;¥${oweInfo.total.toFixed(2)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span id="arrow-${name}" class="text-xs text-slate-300 transform transition-transform"&gt;<span class="s5">▼</span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="details-${name}" class="mt-3 pt-2 border-t border-slate-100 hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-wide"&gt;<span class="s1">关联分摊明细：</span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;ul class="space-y-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>${detailsHtml}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>summaryList.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// <span class="s1">展开</span>/<span class="s1">收起明细</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleMemberDetail(name) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const el = document.getElementById(`details-${name}`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const arrow = document.getElementById(`arrow-${name}`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (el.classList.contains('hidden')) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>el.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>arrow.style.transform = 'rotate(180deg)';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>el.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>arrow.style.transform = 'rotate(0deg)';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">    </span>// </span>一键生成微信对账单文本并复制到剪贴板</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function copyWechatBill() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (expenses.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert('<span class="s1">暂无账单数据</span>');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const memberOwings = {};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>members.forEach(m =&gt; memberOwings[m] = 0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let grandTotal = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>expenses.forEach(exp =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>grandTotal += exp.amount;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>exp.splitWith.forEach(name =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (memberOwings[name] !== undefined) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>memberOwings[name] += exp.perPerson;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let text = `<span class="s2">🏄‍♂️</span><span class="s1">【冲浪旅行团对账单】</span>\n`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text += `<span class="s2">📅</span> <span class="s1">结算时间：</span>${new Date().toLocaleDateString('zh-CN')}\n`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text += `<span class="s2">💰</span> <span class="s1">总支出：</span>¥${grandTotal.toFixed(2)}\n`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text += `-----------------------\n`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text += `<span class="s2">📋</span> <span class="s1">应付结算明细：</span>\n`;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>members.forEach(m =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text += `@${m} : ¥${memberOwings[m].toFixed(2)}\n`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>text += `-----------------------\n`;</p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">      </span>text += `</span>请大家核对账目，向资金负责人转账收款，辛苦各位配合！<span class="s2">🌊</span><span class="s3">`;</span></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>navigator.clipboard.writeText(text).then(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert('<span class="s1">对账单已复制！可直接粘贴到微信群</span>');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).catch(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert('<span class="s1">复制失败，请截图或手动记录</span>');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// <span class="s1">成员管理业务</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderMembersManage() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const list = document.getElementById('members-manage-list');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>list.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>members.forEach((m, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const li = document.createElement('li');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>li.className = 'py-2.5 flex justify-between items-center';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>li.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="font-medium text-slate-700"&gt;${m}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="removeMember(${index})" class="text-rose-500 text-xs px-2 py-1 bg-rose-50 rounded-lg active:bg-rose-100"&gt;<span class="s1">删除</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>list.appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// <span class="s1">添加新成员</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function addMember() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const input = document.getElementById('new-member-name');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const name = input.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!name) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (members.includes(name)) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert('<span class="s1">该成员名字已存在</span>');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>members.push(name);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>selectedSplitMembers.add(name);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// <span class="s1">删除成员</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function removeMember(index) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const target = members[index];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (confirm(`<span class="s1">确认要移除成员</span>“${target}”<span class="s1">吗？</span>`)) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>members.splice(index, 1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>selectedSplitMembers.delete(target);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">    </span>// </span>清空所有数据（新行程开团）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function clearAllData() {</p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">      </span>if (confirm('</span><span class="s2">⚠️</span><span class="s3"> </span>警告：这会清空本次所有消费明细与团员记录，确定要开启新行程吗？<span class="s3">')) {</span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>localStorage.removeItem('surf_expenses');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>localStorage.removeItem('surf_members');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>members = ['<span class="s1">阿浪</span>', '<span class="s1">晓峰</span>', '<span class="s1">海豹</span>', '<span class="s1">小羽</span>'];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>expenses = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>selectedSplitMembers = new Set(members);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert('<span class="s1">数据已重置完成！</span>');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
