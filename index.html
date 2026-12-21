@@ -42,7 +42,7 @@
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
         <div class="flex justify-between items-center mb-2">
           <label class="text-xs font-semibold text-slate-400 uppercase">智能语音录入</label>
-          <span class="text-[11px] text-cyan-600 font-medium">例：“租车超时200 全员”</span>
+          <span class="text-[11px] text-cyan-600 font-medium">例：“租船1200 全员”</span>
         </div>
 
         <!-- 录音按钮 -->
@@ -56,11 +56,10 @@
 
         <!-- 记账表单 -->
         <div class="mt-4 space-y-3">
-          <!-- 支出描述与入账日期 -->
           <div class="grid grid-cols-5 gap-2">
             <div class="col-span-3">
               <label class="block text-xs font-medium text-slate-600 mb-1">支出项目 / 描述</label>
-              <input type="text" id="expense-desc" placeholder="租车、包船、加时费、聚餐" class="w-full px-3 py-2 border rounded-xl text-sm focus:outline-none focus:border-cyan-500">
+              <input type="text" id="expense-desc" placeholder="租车、包船、加时费、买水" class="w-full px-3 py-2 border rounded-xl text-sm focus:outline-none focus:border-cyan-500">
             </div>
             <div class="col-span-2">
               <label class="block text-xs font-medium text-slate-600 mb-1">入账日期</label>
@@ -68,7 +67,6 @@
             </div>
           </div>
 
-          <!-- 货币与金额 -->
           <div>
             <div class="flex justify-between items-center mb-1">
               <label class="text-xs font-medium text-slate-600">支出金额</label>
@@ -92,15 +90,12 @@
             <p id="cny-convert-hint" class="text-[11px] text-emerald-600 mt-1 font-medium hidden">≈ 折合人民币: ¥0.00</p>
           </div>
 
-          <!-- 平摊成员 -->
           <div>
             <div class="flex justify-between items-center mb-1.5">
-              <label class="block text-xs font-medium text-slate-600">关联平摊成员 (默认全选)</label>
+              <label class="block text-xs font-medium text-slate-600">平摊成员 (默认全选)</label>
               <button type="button" onclick="selectAllMembers()" class="text-xs text-cyan-600 font-medium">全选/清空</button>
             </div>
-            <div id="split-members-container" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto no-scrollbar p-0.5">
-              <!-- 动态成员芯片 -->
-            </div>
+            <div id="split-members-container" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto no-scrollbar p-0.5"></div>
           </div>
 
           <button onclick="saveExpense()" class="w-full mt-2 bg-slate-900 text-white py-3 rounded-xl font-medium shadow active:bg-slate-800 text-sm">
@@ -115,19 +110,33 @@
           <span>📋 支出明细流水</span>
           <span id="total-spent" class="text-xs text-cyan-600 font-semibold">总支出: ¥0.00</span>
         </h3>
-        <div id="expenses-list" class="space-y-2.5 divide-y divide-slate-100">
-          <!-- 流水条目 -->
-        </div>
+        <div id="expenses-list" class="space-y-2.5 divide-y divide-slate-100"></div>
       </div>
     </section>
 
-    <!-- 2. 汇总结算面板 -->
+    <!-- 2. 汇总结算面板 (强化多币种切换) -->
     <section id="tab-summary" class="hidden space-y-4">
-      <!-- 汇总卡片与日期筛选 -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-        <div class="flex justify-between items-center">
+        <!-- 结算货币选择行 -->
+        <div class="flex justify-between items-center bg-cyan-50/70 p-2.5 rounded-xl border border-cyan-100">
+          <div class="flex items-center space-x-1">
+            <span class="text-sm">💱</span>
+            <span class="text-xs font-bold text-cyan-900">汇总结算币种:</span>
+          </div>
+          <select id="summary-currency" onchange="renderSummary()" class="text-xs font-bold bg-white border border-cyan-300 text-cyan-800 rounded-lg px-2 py-1 shadow-sm focus:outline-none">
+            <option value="CNY">CNY 人民币 (¥)</option>
+            <option value="IDR">IDR 印尼盾 (Rp)</option>
+            <option value="USD">USD 美元 ($)</option>
+            <option value="PHP">PHP 菲律宾比索 (₱)</option>
+            <option value="THB">THB 泰铢 (฿)</option>
+            <option value="JPY">JPY 日元 (円)</option>
+            <option value="AUD">AUD 澳元 (A$)</option>
+          </select>
+        </div>
+
+        <div class="flex justify-between items-center pt-1">
           <div>
-            <span class="text-xs text-slate-400 block font-medium">应收总额 (折合人民币)</span>
+            <span class="text-xs text-slate-400 block font-medium">应收总额 (<span class="sum-curr-label font-bold text-slate-600">CNY</span>)</span>
             <div class="flex items-baseline space-x-2">
               <span id="summary-total" class="text-2xl font-black text-slate-800">¥0.00</span>
               <span id="summary-unpaid-total" class="text-xs font-bold text-rose-500">待收: ¥0.00</span>
@@ -138,39 +147,34 @@
           </button>
         </div>
 
-        <!-- 汇总日期筛选 -->
+        <!-- 日期筛选 -->
         <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
           <span class="text-xs font-medium text-slate-500">按日期筛选应收:</span>
           <select id="summary-date-filter" onchange="renderSummary()" class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 font-medium focus:outline-none">
             <option value="ALL">全部日期明细</option>
-            <!-- 动态注入日期选项 -->
           </select>
         </div>
       </div>
 
       <div class="text-xs text-slate-500 font-medium px-1 flex justify-between">
-        <span>点击卡片展开，可勾选“已付款”：</span>
-        <span class="text-slate-400">所有金额均自动折算为CNY</span>
+        <span>点击卡片展开，勾选标记已付：</span>
+        <span class="text-slate-400">已按当天汇率实时换算</span>
       </div>
-      <div id="members-settlement-list" class="space-y-3">
-        <!-- 成员结算卡片 -->
-      </div>
+      <div id="members-settlement-list" class="space-y-3"></div>
     </section>
 
-    <!-- 3. 成员管理面板 (批量添加) -->
+    <!-- 3. 成员管理面板 -->
     <section id="tab-members" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
         <h3 class="text-sm font-bold text-slate-700 mb-1">批量添加成员</h3>
-        <p class="text-[11px] text-slate-400 mb-2">可直接从群接龙复制粘贴，用<b>空格、逗号或换行</b>隔开多个姓名</p>
-        <textarea id="batch-member-names" rows="3" placeholder="例如：阿浪 晓峰 小羽 海豹 Lucy, David" class="w-full px-3 py-2 border rounded-xl text-sm focus:outline-none focus:border-cyan-500 mb-2"></textarea>
+        <p class="text-[11px] text-slate-400 mb-2">可直接从群接龙复制粘贴，用<b>空格、逗号或换行</b>隔开</p>
+        <textarea id="batch-member-names" rows="3" placeholder="例如：阿浪 晓峰 小羽 海豹 Lucy" class="w-full px-3 py-2 border rounded-xl text-sm focus:outline-none focus:border-cyan-500 mb-2"></textarea>
         <button onclick="addBatchMembers()" class="w-full bg-cyan-600 text-white py-2 rounded-xl text-sm font-medium active:bg-cyan-700">一键导入团员</button>
       </div>
 
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
         <h3 class="text-sm font-bold text-slate-700 mb-2">当前团员列表</h3>
-        <ul id="members-manage-list" class="divide-y divide-slate-100 text-sm">
-          <!-- 成员列表 -->
-        </ul>
+        <ul id="members-manage-list" class="divide-y divide-slate-100 text-sm"></ul>
       </div>
 
       <div class="p-2">
@@ -204,9 +208,13 @@
     let recognition = null;
     let isRecording = false;
 
-    // 默认汇率兜底
+    // 默认汇率兜底（统一基准：1 外币 = x 人民币 CNY）
     let exchangeRates = JSON.parse(localStorage.getItem('surf_rates')) || {
       CNY: 1, IDR: 0.00045, USD: 7.24, PHP: 0.125, THB: 0.20, JPY: 0.047, AUD: 4.75
+    };
+
+    const currencySymbols = {
+      CNY: '¥', IDR: 'Rp', USD: '$', PHP: '₱', THB: '฿', JPY: '円', AUD: 'A$'
     };
 
     function getTodayString() {
@@ -214,7 +222,17 @@
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
-    // 初始化
+    // 将指定金额从“源币种”自由换算为“目标币种”
+    function convertAmount(amount, fromCurr, toCurr) {
+      if (fromCurr === toCurr) return amount;
+      const rateFrom = exchangeRates[fromCurr] || 1;
+      const rateTo = exchangeRates[toCurr] || 1;
+      // 先换算为 CNY 中间基准，再折算为目标货币
+      const amountInCNY = amount * rateFrom;
+      return amountInCNY / rateTo;
+    }
+
+    // 页面初始化
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('expense-date').value = getTodayString();
       fetchLiveExchangeRates();
@@ -225,7 +243,7 @@
       initSpeechRecognition();
     });
 
-    // 联网获取实时汇率
+    // 联网获取实时汇率 (免Key开放接口)
     async function fetchLiveExchangeRates() {
       try {
         const res = await fetch('https://open.er-api.com/v6/latest/CNY');
@@ -235,14 +253,14 @@
             if (c !== 'CNY' && data.rates[c]) exchangeRates[c] = 1 / data.rates[c];
           }
           localStorage.setItem('surf_rates', JSON.stringify(exchangeRates));
-          document.getElementById('rate-tag').innerText = `汇率已同步当天实时牌价`;
+          document.getElementById('rate-tag').innerText = `汇率已同步实时国际牌价`;
         }
       } catch (e) {
         document.getElementById('rate-tag').innerText = `使用离线参考汇率`;
       }
     }
 
-    // 汇率换算提示
+    // 记账输入框动态折算提示
     function updateCurrencyHint() {
       const curr = document.getElementById('expense-currency').value;
       const amount = parseFloat(document.getElementById('expense-amount').value);
@@ -250,8 +268,8 @@
       if (curr === 'CNY' || isNaN(amount) || amount <= 0) {
         hint.classList.add('hidden');
       } else {
-        const rate = exchangeRates[curr] || 1;
-        hint.innerText = `≈ 折合人民币: ¥${(amount * rate).toFixed(2)}`;
+        const cnyVal = convertAmount(amount, curr, 'CNY');
+        hint.innerText = `≈ 折合人民币: ¥${cnyVal.toFixed(2)}`;
         hint.classList.remove('hidden');
       }
     }
@@ -277,7 +295,6 @@
       document.getElementById(`btn-tab-${tabId}`).classList.remove('text-slate-400');
       if (tabId === 'summary') renderSummary();
     }
-
     // 成员 Chips 勾选
     function renderMembersChip() {
       const container = document.getElementById('split-members-container');
@@ -372,8 +389,7 @@
       if (isNaN(amount) || amount <= 0) { alert('请输入有效金额'); return; }
       if (splitWith.length === 0) { alert('请至少勾选一位分摊人'); return; }
 
-      const rate = exchangeRates[currency] || 1;
-      const amountCNY = amount * rate;
+      const amountCNY = convertAmount(amount, currency, 'CNY');
 
       expenses.unshift({
         id: Date.now(),
@@ -382,7 +398,6 @@
         rawAmount: amount,
         amountCNY,
         splitWith,
-        perPersonCNY: amountCNY / splitWith.length,
         date
       });
 
@@ -422,6 +437,8 @@
           ? `<span class="text-[10px] bg-amber-50 text-amber-600 px-1 rounded border border-amber-200 ml-1 font-normal">${item.rawAmount} ${item.currency}</span>`
           : '';
 
+        const perPersonCNY = item.amountCNY / item.splitWith.length;
+
         itemEl.innerHTML = `
           <div class="space-y-0.5">
             <div class="flex items-center space-x-1.5 flex-wrap">
@@ -436,7 +453,7 @@
           <div class="text-right flex items-center space-x-2">
             <div>
               <span class="font-black text-slate-800 text-sm block">¥${item.amountCNY.toFixed(2)}</span>
-              <span class="text-[10px] text-slate-400">¥${item.perPersonCNY.toFixed(2)}/人</span>
+              <span class="text-[10px] text-slate-400">¥${perPersonCNY.toFixed(2)}/人</span>
             </div>
             <button onclick="deleteExpense(${item.id})" class="text-slate-300 hover:text-rose-500 p-1 text-sm font-bold">✕</button>
           </div>
@@ -447,7 +464,7 @@
       document.getElementById('total-spent').innerText = `总支出: ¥${totalCNY.toFixed(2)}`;
     }
 
-    // 切换某人某一笔费用的支付状态（已付/未付）
+    // 切换支付状态
     function togglePaidStatus(expenseId, memberName) {
       const key = `${expenseId}_${memberName}`;
       paidStatus[key] = !paidStatus[key];
@@ -455,14 +472,19 @@
       renderSummary();
     }
 
-    // 渲染汇总结算面板（支持按日期筛选 + 已支付勾选）
+    // 汇总结算（支持任意币种实时折算）
     function renderSummary() {
       const summaryList = document.getElementById('members-settlement-list');
       const dateFilterSelect = document.getElementById('summary-date-filter');
       const selectedDate = dateFilterSelect.value;
+      const targetCurr = document.getElementById('summary-currency').value;
+      const currSymbol = currencySymbols[targetCurr] || '';
       summaryList.innerHTML = '';
 
-      // 提取日期下拉选项
+      // 更新标签显示
+      document.querySelectorAll('.sum-curr-label').forEach(el => el.innerText = targetCurr);
+
+      // 填充日期下拉菜单
       const dateSet = new Set(expenses.map(e => e.date));
       const currentOptions = Array.from(dateFilterSelect.options).map(o => o.value);
       dateSet.forEach(d => {
@@ -474,13 +496,13 @@
         }
       });
 
-      // 过滤对应日期的账目
+      // 日期筛选
       const filteredExpenses = selectedDate === 'ALL' 
         ? expenses 
         : expenses.filter(e => e.date === selectedDate);
 
-      let grandTotalCNY = 0;
-      let totalUnpaidCNY = 0;
+      let grandTotalTarget = 0;
+      let totalUnpaidTarget = 0;
       const memberOwings = {};
 
       members.forEach(m => {
@@ -488,19 +510,23 @@
       });
 
       filteredExpenses.forEach(exp => {
-        grandTotalCNY += exp.amountCNY;
+        // 先换算这笔开销在目标币种下的金额
+        const totalInTarget = convertAmount(exp.amountCNY, 'CNY', targetCurr);
+        const perPersonInTarget = totalInTarget / exp.splitWith.length;
+        grandTotalTarget += totalInTarget;
+
         exp.splitWith.forEach(name => {
           if (memberOwings[name]) {
             const isPaid = !!paidStatus[`${exp.id}_${name}`];
-            memberOwings[name].total += exp.perPersonCNY;
+            memberOwings[name].total += perPersonInTarget;
             if (!isPaid) {
-              memberOwings[name].unpaid += exp.perPersonCNY;
-              totalUnpaidCNY += exp.perPersonCNY;
+              memberOwings[name].unpaid += perPersonInTarget;
+              totalUnpaidTarget += perPersonInTarget;
             }
             memberOwings[name].items.push({
               expenseId: exp.id,
               desc: exp.desc,
-              shareCNY: exp.perPersonCNY,
+              shareAmount: perPersonInTarget,
               date: exp.date,
               isPaid
             });
@@ -508,15 +534,18 @@
         });
       });
 
-      document.getElementById('summary-total').innerText = `¥${grandTotalCNY.toFixed(2)}`;
-      document.getElementById('summary-unpaid-total').innerText = `待收: ¥${totalUnpaidCNY.toFixed(2)}`;
+      const decimalPlaces = (targetCurr === 'IDR' || targetCurr === 'JPY') ? 0 : 2;
 
-      // 渲染每个成员的卡片及勾选框
+      document.getElementById('summary-total').innerText = `${currSymbol}${grandTotalTarget.toFixed(decimalPlaces)}`;
+      document.getElementById('summary-unpaid-total').innerText = `待收: ${currSymbol}${totalUnpaidTarget.toFixed(decimalPlaces)}`;
+
+      // 渲染成员卡片
       members.forEach(name => {
+        const owe
         const oweInfo = memberOwings[name];
         const card = document.createElement('div');
         card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200 transition-all';
-        
+
         let detailsHtml = '';
         if (oweInfo.items.length === 0) {
           detailsHtml = `<div class="text-[11px] text-slate-400 py-1">当前筛选下无应付账目</div>`;
@@ -528,7 +557,7 @@
                 <span class="${item.isPaid ? 'line-through text-slate-400' : 'text-slate-700 font-medium'} truncate">${item.desc}</span>
                 <span class="text-[10px] text-slate-400 shrink-0">(${item.date})</span>
               </div>
-              <span class="font-bold ${item.isPaid ? 'line-through text-slate-400' : 'text-rose-500'}">¥${item.shareCNY.toFixed(2)}</span>
+              <span class="font-bold ${item.isPaid ? 'line-through text-slate-400' : 'text-rose-500'}">${currSymbol}${item.shareAmount.toFixed(decimalPlaces)}</span>
             </li>
           `).join('');
         }
@@ -548,8 +577,8 @@
             </div>
             <div class="text-right flex items-center space-x-2">
               <div>
-                <span class="text-base font-black ${oweInfo.unpaid > 0 ? 'text-rose-500' : 'text-slate-400'}">¥${oweInfo.unpaid.toFixed(2)}</span>
-                ${oweInfo.total !== oweInfo.unpaid ? `<span class="block text-[10px] text-slate-400">应付总计: ¥${oweInfo.total.toFixed(2)}</span>` : ''}
+                <span class="text-base font-black ${oweInfo.unpaid > 0 ? 'text-rose-500' : 'text-slate-400'}">${currSymbol}${oweInfo.unpaid.toFixed(decimalPlaces)}</span>
+                ${oweInfo.total !== oweInfo.unpaid ? `<span class="block text-[10px] text-slate-400">应付总额: ${currSymbol}${oweInfo.total.toFixed(decimalPlaces)}</span>` : ''}
               </div>
               <span id="arrow-${name}" class="text-xs text-slate-300 transform transition-transform">▼</span>
             </div>
@@ -567,7 +596,6 @@
       });
     }
 
-    // 展开/折叠明细
     function toggleMemberDetail(name) {
       const el = document.getElementById(`details-${name}`);
       const arrow = document.getElementById(`arrow-${name}`);
@@ -579,7 +607,7 @@
         arrow.style.transform = 'rotate(0deg)';
       }
     }
-    // 一键复制微信账单（只催未付款项）
+    // 复制催账单（跟随当前选中的货币与日期）
     function copyWechatBill() {
       if (expenses.length === 0) {
         alert('暂无账单数据');
@@ -588,8 +616,12 @@
 
       const dateFilterSelect = document.getElementById('summary-date-filter');
       const selectedDate = dateFilterSelect.value;
-      const filteredExpenses = selectedDate === 'ALL' 
-        ? expenses 
+      const targetCurr = document.getElementById('summary-currency').value;
+      const currSymbol = currencySymbols[targetCurr] || '';
+      const decimalPlaces = (targetCurr === 'IDR' || targetCurr === 'JPY') ? 0 : 2;
+
+      const filteredExpenses = selectedDate === 'ALL'
+        ? expenses
         : expenses.filter(e => e.date === selectedDate);
 
       let totalUnpaid = 0;
@@ -597,12 +629,15 @@
       members.forEach(m => memberUnpaid[m] = 0);
 
       filteredExpenses.forEach(exp => {
+        const totalInTarget = convertAmount(exp.amountCNY, 'CNY', targetCurr);
+        const perPersonInTarget = totalInTarget / exp.splitWith.length;
+
         exp.splitWith.forEach(name => {
           if (memberUnpaid[name] !== undefined) {
             const isPaid = !!paidStatus[`${exp.id}_${name}`];
             if (!isPaid) {
-              memberUnpaid[name] += exp.perPersonCNY;
-              totalUnpaid += exp.perPersonCNY;
+              memberUnpaid[name] += perPersonInTarget;
+              totalUnpaid += perPersonInTarget;
             }
           }
         });
@@ -610,31 +645,29 @@
 
       let text = `🏄‍♂️【冲浪旅行团账单通知】\n`;
       text += `📅 结算区间：${selectedDate === 'ALL' ? '行程全部日期' : selectedDate}\n`;
-      text += `💰 待收回总款：¥${totalUnpaid.toFixed(2)}\n`;
+      text += `💱 结算币种：${targetCurr}\n`;
+      text += `💰 待收回总额：${currSymbol}${totalUnpaid.toFixed(decimalPlaces)}\n`;
       text += `-----------------------\n`;
-      text += `📋 待支付明细：\n`;
-      
-      let hasUnpaid = false;
+      text += `📋 待付明细：\n`;
+
       members.forEach(m => {
         if (memberUnpaid[m] > 0.01) {
-          text += `@${m} : 待付 ¥${memberUnpaid[m].toFixed(2)}\n`;
-          hasUnpaid = true;
+          text += `@${m} : 待付 ${currSymbol}${memberUnpaid[m].toFixed(decimalPlaces)}\n`;
         } else {
           text += `@${m} : ✅ 已结清\n`;
         }
       });
 
       text += `-----------------------\n`;
-      text += `所有外币均已按当天汇率折算为人民币。\n麻烦未结清的伙伴转账给资金负责人，感谢配合！🌊`;
+      text += `所有外币与人民币均已自动按汇率换算。\n请未结清的伙伴尽快转账确认，谢谢！🌊`;
 
       navigator.clipboard.writeText(text).then(() => {
-        alert('催账单已复制！可直接粘贴到微信群');
+        alert('催账单已复制！可直接发送到微信群');
       }).catch(() => {
-        alert('复制失败，请截屏发到群里');
+        alert('复制失败，请截屏分享');
       });
     }
 
-    // 渲染成员管理列表
     function renderMembersManage() {
       const list = document.getElementById('members-manage-list');
       list.innerHTML = '';
@@ -649,13 +682,11 @@
       });
     }
 
-    // 批量导入成员 (支持 空格、逗号、换行)
     function addBatchMembers() {
       const input = document.getElementById('batch-member-names');
       const rawText = input.value.trim();
       if (!rawText) return;
 
-      // 正则拆分空格、逗号、换行
       const newNames = rawText.split(/[\s,，、\n]+/).filter(n => n.length > 0);
       let addCount = 0;
 
@@ -669,22 +700,20 @@
 
       input.value = '';
       saveState();
-      alert(`成功添加了 ${addCount} 位新团员！`);
+      alert(`成功添加了 ${addCount} 位新成员！`);
     }
 
-    // 删除单个成员
     function removeMember(index) {
       const target = members[index];
-      if (confirm(`确认要移除成员“${target}”吗？`)) {
+      if (confirm(`确认移除成员“${target}”吗？`)) {
         members.splice(index, 1);
         selectedSplitMembers.delete(target);
         saveState();
       }
     }
 
-    // 清空数据重置
     function clearAllData() {
-      if (confirm('⚠️ 警告：这会清空本次所有消费流水、支付状态与团员记录，开启新行程吗？')) {
+      if (confirm('⚠️ 这将清空全部记账、支付标记与成员名单，开启新行程吗？')) {
         localStorage.removeItem('surf_expenses');
         localStorage.removeItem('surf_members');
         localStorage.removeItem('surf_paid_status');
@@ -693,7 +722,7 @@
         paidStatus = {};
         selectedSplitMembers = new Set(members);
         saveState();
-        alert('数据已全部重置！');
+        alert('数据已重置完成！');
       }
     }
   </script>
